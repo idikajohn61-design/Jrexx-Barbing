@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jrexx | Premium Barbing Saloon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">
+      <!-- DEFAULT LOGO SHOWING - Replace src later with img/logo.png -->
+      <img src="https://via.placeholder.com/200x60/ffffff/0a0a0a?text=jrEXX" alt="jrexx">
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#services">Services</a>
+      <a href="#booking">Book</a>
+      <a href="#history" id="historyLink" style="display:none">My Bookings</a>
+      <a href="admin.html" id="adminLink" style="display:none">Admin</a>
+      <div class="auth-btns" id="authBtns">
+        <button class="btn" onclick="openModal('login')">Login</button>
+        <button class="btn btn-solid" onclick="openModal('signup')">Sign Up</button>
+      </div>
+      <div class="auth-btns" id="userBtns" style="display:none">
+        <span id="userEmail"></span>
+        <button class="btn" onclick="logoutUser()">Logout</button>
+      </div>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span></div>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <!-- DEFAULT VIDEO + POSTER SHOWING - Replace with img/hero-video.mp4 later -->
+  <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=1920&h=1080&fit=crop&sat=-100">
+    <source src="https://cdn.coverr.co/videos/coverr-barber-cutting-hair-1905/1080p.mp4" type="video/mp4">
+  </video>
+  <div class="hero-content">
+    <h1>PRECISION CUTS</h1>
+    <p>Where style meets craftsmanship. Premium barbing for men, women & children.</p>
+    <button class="btn btn-solid" onclick="scrollToBooking()">Book a Session</button>
+  </div>
+</section>
+
+<div class="header-slider">
+  <div class="slider-track">
+    <!-- DEFAULT SLIDER IMAGES SHOWING - Replace with img/slider-1.jpg etc later -->
+    <div class="slide"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&h=1000&fit=crop&sat=-100" alt="Male Cut"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=800&h=1000&fit=crop&sat=-100" alt="Female Style"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&h=1000&fit=crop&sat=-100" alt="Kids Cut"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1562004760-aceed7bb0fe3?w=800&h=1000&fit=crop&sat=-100" alt="Dreadlocks"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&h=1000&fit=crop&sat=-100" alt="Tinting"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1605496036006-fa3639d3e005?w=800&h=1000&fit=crop&sat=-100" alt="Barbing"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&h=1000&fit=crop&sat=-100" alt="Male Cut"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=800&h=1000&fit=crop&sat=-100" alt="Female Style"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&h=1000&fit=crop&sat=-100" alt="Kids Cut"></div>
+  </div>
+</div>
+
+<section class="search-section" id="services">
+  <h2 class="section-title">FIND YOUR STYLE</h2>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search haircut, dreadlocks, tinting...">
+    <button class="btn btn-solid" id="searchBtn" onclick="filterGallery()">Search</button>
+  </div>
+  <div class="filter-tags">
+    <span class="tag active" data-filter="all">All</span>
+    <span class="tag" data-filter="male">Male</span>
+    <span class="tag" data-filter="female">Female</span>
+    <span class="tag" data-filter="children">Children</span>
+    <span class="tag" data-filter="barbing">Barbing</span>
+    <span class="tag" data-filter="tinting">Tinting</span>
+    <span class="tag" data-filter="dreadlocking">Dreadlocking</span>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <h2 class="section-title">OUR WORK</h2>
+  <div class="gallery-grid" id="galleryGrid">
+    <!-- DEFAULT GALLERY IMAGES SHOWING - Replace with img/gallery-1.jpg etc later -->
+    <div class="gallery-item" data-category="male barbing" onclick="openLightbox(0)">
+      <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&h=800&fit=crop&sat=-100" alt="Male Fade Cut">
+      <div class="gallery-overlay"><h3>Male Fade</h3><p>Clean barbing</p></div>
+    </div>
+    <div class="gallery-item" data-category="female tinting" onclick="openLightbox(1)">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&h=800&fit=crop&sat=-100" alt="Female Tint">
+      <div class="gallery-overlay"><h3>Female Tinting</h3><p>Premium color</p></div>
+    </div>
+    <div class="gallery-item" data-category="children barbing" onclick="openLightbox(2)">
+      <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&h=800&fit=crop&sat=-100" alt="Kids Cut">
+      <div class="gallery-overlay"><h3>Kids Cut</h3><p>Gentle & stylish</p></div>
+    </div>
+    <div class="gallery-item" data-category="male dreadlocking" onclick="openLightbox(3)">
+      <img src="https://images.unsplash.com/photo-1534297635766-a262cdcb8ee4?w=600&h=800&fit=crop&sat=-100" alt="Male Dreads">
+      <div class="gallery-overlay"><h3>Male Dreadlocks</h3><p>Expert locking</p></div>
+    </div>
+    <div class="gallery-item" data-category="female barbing" onclick="openLightbox(4)">
+      <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&h=800&fit=crop&sat=-100" alt="Female Cut">
+      <div class="gallery-overlay"><h3>Female Barbing</h3><p>Precision cut</p></div>
+    </div>
+    <div class="gallery-item" data-category="male tinting" onclick="openLightbox(5)">
+      <img src="https://images.unsplash.com/photo-1605496036006-fa3639d3e005?w=600&h=800&fit=crop&sat=-100" alt="Male Tint">
+      <div class="gallery-overlay"><h3>Male Tinting</h3><p>Bold colors</p></div>
+    </div>
+    <div class="gallery-item" data-category="female dreadlocking" onclick="openLightbox(6)">
+      <img src="https://images.unsplash.com/photo-1619451334792-150fd75fb202?w=600&h=800&fit=crop&sat=-100" alt="Female Dreads">
+      <div class="gallery-overlay"><h3>Female Dreadlocks</h3><p>Sister locs</p></div>
+    </div>
+    <div class="gallery-item" data-category="children tinting" onclick="openLightbox(7)">
+      <img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?w=600&h=800&fit=crop&sat=-100" alt="Kids Tint">
+      <div class="gallery-overlay"><h3>Kids Tinting</h3><p>Fun colors</p></div>
+    </div>
+    <div class="gallery-item" data-category="male barbing" onclick="openLightbox(8)">
+      <img src="https://images.unsplash.com/photo-1562004760-aceed7bb0fe3?w=600&h=800&fit=crop&sat=-100" alt="Male Design">
+      <div class="gallery-overlay"><h3>Hair Design</h3><p>Custom art</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Rest of HTML is same: Lightbox, Booking, History, WhatsApp, Footer, Modals -->
+<!-- Copy from previous answer starting from <div class="lightbox"... to the end -->
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+  <button class="lightbox-nav lightbox-prev" onclick="changeSlide(-1)">&#10094;</button>
+  <img id="lightboxImg" src="" alt="">
+  <button class="lightbox-nav lightbox-next" onclick="changeSlide(1)">&#10095;</button>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<section class="booking" id="booking">
+  <h2 class="section-title">BOOK A SESSION</h2>
+  <p id="bookingPrompt">Login to save your booking history.</p>
+  <form class="booking-form" onsubmit="bookNow(event)">
+    <input type="text" id="bookName" placeholder="Full Name" required>
+    <input type="tel" id="bookPhone" placeholder="Phone Number" required>
+    <input type="email" id="bookEmail" placeholder="Email for confirmation" required>
+    <select id="bookService" required>
+      <option value="">Select Service</option>
+      <option>Barbing</option><option>Tinting</option><option>Dreadlocking</option>
+      <option>Kids Cut</option><option>Female Styling</option><option>Home Service</option>
+    </select>
+    <input type="date" id="bookDate" required>
+    <input type="time" id="bookTime" required>
+    <button type="submit" class="btn btn-solid" id="bookBtn">Confirm Booking</button>
+  </form>
+</section>
+
+<section class="history" id="history" style="display:none">
+  <h2 class="section-title">MY BOOKINGS</h2>
+  <div id="historyList" class="history-grid"></div>
+</section>
+
+<a href="https://wa.me/2348012345678?text=Hi%20jrexx,%20I%20want%20to%20book" class="whatsapp-float" target="_blank">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#0a0a0a"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 0 0012.05 0C5.495 0.16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section"><h3>jrexx</h3><p>Premium barbing saloon delivering precision cuts, color, and dreadlock artistry for all ages.</p></div>
+    <div class="footer-section"><h3>Services</h3><p>Barbing • Tinting • Dreadlocking<br>Male • Female • Children<br>Home Service Available</p></div>
+    <div class="footer-section"><h3>Connect</h3><p>Open: Mon-Sat 9am-9pm</p>
+      <div class="social-links">
+        <a href="#">IG</a><a href="#">FB</a><a href="#">TT</a>
+        <a href="https://wa.me/2348012345678">WA</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2026 jrexx Barbing Saloon. All rights reserved.</p></div>
+</footer>
+
+<div class="modal" id="loginModal">
+  <div class="modal-content">
+    <button class="close-modal" onclick="closeModal()">&times;</button>
+    <h2>Login</h2>
+    <input type="email" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPass" placeholder="Password">
+    <button class="btn btn-solid" style="width:100%" onclick="loginUser()">Login</button>
+    <p id="loginError" class="error-msg"></p>
+  </div>
+</div>
+
+<div class="modal" id="signupModal">
+  <div class="modal-content">
+    <button class="close-modal" onclick="closeModal()">&times;</button>
+    <h2>Sign Up</h2>
+    <input type="text" id="signupName" placeholder="Full Name">
+    <input type="email" id="signupEmail" placeholder="Email">
+    <input type="password" id="signupPass" placeholder="Password">
+    <button class="btn btn-solid" style="width:100%" onclick="signupUser()">Create Account</button>
+    <p id="signupError" class="error-msg"></p>
+  </div>
+</div>
+
+<script src="script.js" type="module"></script>
+</body>
+</html>
