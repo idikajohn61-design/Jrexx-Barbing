@@ -196,6 +196,52 @@
   </div>
 </div>
 
-<script src="script.js" type="module"></script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAPcJHWM6kBz2txr8X57bvcVw5Qr6YrP88",
+    authDomain: "jrexx-barbing.firebaseapp.com",
+    projectId: "jrexx-barbing",
+    storageBucket: "jrexx-barbing.appspot.com",
+    messagingSenderId: "6723412275",
+    appId: "1:6723412275:web:2e01c6e2c6b5c3c3c3"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // This replaces your bookNow function
+  window.bookNow = async function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('bookName').value;
+    const phone = document.getElementById('bookPhone').value;
+    const email = document.getElementById('bookEmail').value;
+    const service = document.getElementById('bookService').value;
+    const date = document.getElementById('bookDate').value;
+    const time = document.getElementById('bookTime').value;
+    
+    try {
+      await addDoc(collection(db, "bookings"), {
+        name: name,
+        phone: phone,
+        email: email,
+        service: service,
+        date: date,
+        time: time,
+        status: "pending",
+        createdAt: new Date()
+      });
+      
+      alert("Booking saved! We'll call you to confirm.");
+      e.target.reset();
+    } catch (error) {
+      alert("Error saving booking. Try again.");
+      console.log(error);
+    }
+  }
+</script>
 </body>
 </html>
